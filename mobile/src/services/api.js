@@ -1,0 +1,2 @@
+const BASE=process.env.EXPO_PUBLIC_API_URL||'http://10.0.2.2:4000';
+export const createApi=user=>async(path,method='GET',body)=>{const controller=new AbortController();const timer=setTimeout(()=>controller.abort(),30000);try{const r=await fetch(BASE+path,{method,headers:{'Content-Type':'application/json','x-demo-user':user||'guest'},body:body===undefined?undefined:JSON.stringify(body),signal:controller.signal});const data=await r.json();if(!r.ok)throw Error(data.error||'Request failed');return data;}finally{clearTimeout(timer);}};

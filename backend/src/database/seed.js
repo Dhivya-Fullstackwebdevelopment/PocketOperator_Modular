@@ -1,0 +1,1 @@
+import {connect,reset,Item,Order,Proposal,Run} from './db.js';import mongoose from 'mongoose';await connect();await Promise.all([Item.init(),Order.init(),Proposal.init(),Run.init()]);await reset();console.log('Catalogue seeded');await mongoose.disconnect();

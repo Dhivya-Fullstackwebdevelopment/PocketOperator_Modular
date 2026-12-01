@@ -1,0 +1,54 @@
+
+{
+  "expo": {
+    "name": "Pocket Operator",
+    "slug": "pocket-operator",
+    "owner": "dhivya_p98",
+    "version": "1.0.0",
+    "runtimeVersion": {
+      "policy": "appVersion"
+    },
+    "orientation": "portrait",
+    "userInterfaceStyle": "light",
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.pocketoperator.demo",
+      "infoPlist": {
+        "NSMicrophoneUsageDescription": "Allow Pocket Operator to access your microphone.",
+        "NSSpeechRecognitionUsageDescription": "Allow Pocket Operator to recognize your voice requests."
+      }
+    },
+    "android": {
+      "package": "com.pocketoperator.demo",
+      "versionCode": 1,
+      "permissions": [
+        "android.permission.INTERNET",
+        "android.permission.RECORD_AUDIO"
+      ]
+    },
+    "plugins": [
+      [
+        "expo-speech-recognition",
+        {
+          "microphonePermission": "Allow Pocket Operator to access your microphone.",
+          "speechRecognitionPermission": "Allow Pocket Operator to recognize your speech.",
+          "androidSpeechServicePackages": [
+            "com.google.android.googlequicksearchbox"
+          ]
+        }
+      ],
+      [
+        "expo-build-properties",
+        {
+          "android": {
+            "usesCleartextTraffic": true,
+            "compileSdkVersion": 37,
+            "targetSdkVersion": 36
+          }
+        }
+      ],
+      "expo-sharing",
+      "expo-font"
+    ]
+  }
+}
